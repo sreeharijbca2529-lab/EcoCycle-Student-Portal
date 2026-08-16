@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoCycle - Student Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f8f4;
+            color: #1b4332;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            font-size: 32px;
+        }
+
+        .logout-top {
+            background: white;
+            color: #2e7d32;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-top:hover {
+            background: #e8f5e9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #607d6b;
+            font-size: 16px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .info-card h2 {
+            margin-bottom: 20px;
+            color: #1b5e20;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .info-box {
+            background: #f1f8f4;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #607d6b;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 17px;
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        .points-card {
+            background: linear-gradient(135deg, #43a047, #1b5e20);
+            color: white;
+            border-radius: 15px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(46,125,50,0.25);
+        }
+
+        .points-card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .points {
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .points-text {
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .actions-title {
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .action-card {
+            display: block;
+            width: 100%;
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 25px 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.2s;
+            color: #1b4332;
+            text-align: center;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.13);
+        }
+
+        .action-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .action-card h3 {
+            margin-bottom: 7px;
+            color: #1b5e20;
+        }
+
+        .action-card p {
+            color: #607d6b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+
+            .header {
+                padding: 18px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <div class="logo">
+            <span>♻️</span> EcoCycle
+        </div>
+
+        <button class="logout-top" id="logout">
+            Logout
+        </button>
+
+    </div>
+
+    <div class="container">
+
+        <div class="welcome">
+
+            <h1 id="welcome">
+                Welcome!
+            </h1>
+
+            <p>
+                Manage your waste contributions and EcoPoints.
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <h2>👨‍🎓 Student Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Student Name
+                    </div>
+
+                    <div class="info-value" id="studentName">
+                        Loading...
+                    </div>
+
+                </div>
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Student ID
+                    </div>
+
+                    <div class="info-value" id="studentId">
+                        Loading...
+                    </div>
+
+                </div>
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        College Email
+                    </div>
+
+                    <div class="info-value" id="email">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="points-card">
+
+            <h2>🌱 Your EcoPoints</h2>
+
+            <div class="points">
+                <span id="points">0</span>
+            </div>
+
+            <div class="points-text">
+                Keep recycling to earn more points!
+            </div>
+
+        </div>
+
+        <h2 class="actions-title">
+            What would you like to do?
+        </h2>
+
+        <div class="actions">
+
+            <!-- SUBMIT WASTE -->
+
+            <a href="submit-waste.html" style="text-decoration:none;">
+
+                <button class="action-card" type="button">
+
+                    <div class="action-icon">
+                        ♻️
+                    </div>
+
+                    <h3>
+                        Submit Waste
+                    </h3>
+
+                    <p>
+                        Report the waste you have collected.
+                    </p>
+
+                </button>
+
+            </a>
+
+
+            <!-- MY SUBMISSIONS -->
+
+            <a href="my-submissions.html" style="text-decoration:none;">
+
+                <button class="action-card" type="button">
+
+                    <div class="action-icon">
+                        📋
+                    </div>
+
+                    <h3>
+                        My Submissions
+                    </h3>
+
+                    <p>
+                        View your previous waste submissions.
+                    </p>
+
+                </button>
+
+            </a>
+
+
+            <!-- REWARDS -->
+
+            <a href="rewards.html" style="text-decoration:none;">
+
+                <button class="action-card" type="button">
+
+                    <div class="action-icon">
+                        🏆
+                    </div>
+
+                    <h3>
+                        Rewards
+                    </h3>
+
+                    <p>
+                        Redeem your EcoPoints for rewards.
+                    </p>
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+<script type="module">
+
+    import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+
+    import {
+        getAuth,
+        onAuthStateChanged,
+        signOut
+    }
+    from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+    import {
+        getFirestore,
+        collection,
+        query,
+        where,
+        getDocs
+    }
+    from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+
+    const firebaseConfig = {
+
+        apiKey: "AIzaSyCdGnsmwaEdgQxvffoprJDKYmCyGGHnxBc",
+
+        authDomain: "ecocycle-ecosync.firebaseapp.com",
+
+        projectId: "ecocycle-ecosync",
+
+        storageBucket: "ecocycle-ecosync.firebasestorage.app",
+
+        messagingSenderId: "856057780188",
+
+        appId: "1:856057780188:web:291490054427046ccd6119",
+
+        measurementId: "G-EZSQ599Y0R"
+
+    };
+
+
+    const app = initializeApp(firebaseConfig);
+
+    const auth = getAuth(app);
+
+    const db = getFirestore(app);
+
+
+    onAuthStateChanged(auth, async function(user) {
+
+        if (!user) {
+
+            window.location.href = "login.html";
+
+            return;
+
+        }
+
+
+        document.getElementById("email").innerText =
+            user.email;
+
+
+        try {
+
+            const studentsRef =
+                collection(db, "students");
+
+
+            const studentQuery =
+                query(
+                    studentsRef,
+                    where("email", "==", user.email)
+                );
+
+
+            const result =
+                await getDocs(studentQuery);
+
+
+            if (!result.empty) {
+
+                const student =
+                    result.docs[0].data();
+
+
+                const studentName =
+                    student.name || "Student";
+
+
+                document.getElementById("studentName").innerText =
+                    studentName;
+
+
+                document.getElementById("welcome").innerText =
+                    "Welcome, " + studentName + "!";
+
+
+                const studentId =
+                    student.studentId ||
+                    student.studentID ||
+                    student.id ||
+                    "Not found";
+
+
+                document.getElementById("studentId").innerText =
+                    studentId;
+
+
+                document.getElementById("points").innerText =
+                    student.points || 0;
+
+            }
+
+            else {
+
+                document.getElementById("welcome").innerText =
+                    "Student information not found.";
+
+                document.getElementById("studentName").innerText =
+                    "Not found";
+
+                document.getElementById("studentId").innerText =
+                    "Not found";
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.log("Firebase error:", error);
+
+            document.getElementById("welcome").innerText =
+                "Error loading student information.";
+
+            document.getElementById("studentName").innerText =
+                "Error";
+
+            document.getElementById("studentId").innerText =
+                "Error";
+
+        }
+
+    });
+
+
+    document.getElementById("logout")
+    .addEventListener("click", async function() {
+
+        try {
+
+            await signOut(auth);
+
+            window.location.href =
+                "login.html";
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>

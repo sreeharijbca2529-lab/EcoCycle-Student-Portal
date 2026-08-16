@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoCycle - Rewards</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f8f4;
+            color: #1b4332;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            font-size: 32px;
+        }
+
+        .back-top {
+            background: white;
+            color: #2e7d32;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #607d6b;
+            font-size: 16px;
+        }
+
+        .points-card {
+            background: linear-gradient(135deg, #43a047, #1b5e20);
+            color: white;
+            border-radius: 15px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(46,125,50,0.25);
+        }
+
+        .points-card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .points {
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .rewards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .reward-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* NEW PHOTO SECTION */
+
+        .reward-image {
+            width: 100%;
+            height: 170px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin-bottom: 15px;
+
+            background: #f1f8f4;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+        }
+
+        .reward-image img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .reward-card h3 {
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+
+        .reward-card p {
+            color: #607d6b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .redeem-button {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: #16803d;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .redeem-button:hover {
+            background: #116b32;
+        }
+
+        .redeem-button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+
+            .header {
+                padding: 18px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .rewards {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="header">
+
+        <div class="logo">
+            <span>♻️</span> EcoCycle
+        </div>
+
+        <a href="student-dashboard.html"
+           class="back-top">
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+
+
+    <div class="container">
+
+
+        <div class="welcome">
+
+            <h1>
+                🏆 Rewards
+            </h1>
+
+            <p>
+                Redeem your EcoPoints for rewards.
+            </p>
+
+        </div>
+
+
+
+        <div class="points-card">
+
+            <h2>
+                🌱 Your EcoPoints
+            </h2>
+
+            <div class="points">
+
+                <span id="points">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <p id="message"></p>
+
+
+
+        <div class="rewards">
+
+
+            <!-- BASIC MYSTERY BOX -->
+
+            <div class="reward-card">
+
+
+                <!-- PHOTO -->
+
+                <div class="reward-image">
+
+                    <img
+                        src="basic-mystery-box.png"
+                        alt="Basic Mystery Box">
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <h3>
+                    Basic Mystery Box
+                </h3>
+
+
+                <!-- DESCRIPTION -->
+
+                <p>
+                    Redeem with 50 EcoPoints
+                </p>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    class="redeem-button"
+                    data-name="Basic Mystery Box"
+                    data-points="50">
+
+                    REDEEM
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- PREMIUM MYSTERY BOX -->
+
+            <div class="reward-card">
+
+
+                <!-- PHOTO -->
+
+                <div class="reward-image">
+
+                    <img
+                        src="premium-mystery-box.png"
+                        alt="Premium Mystery Box">
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <h3>
+                    Premium Mystery Box
+                </h3>
+
+
+                <!-- DESCRIPTION -->
+
+                <p>
+                    Redeem with 150 EcoPoints
+                </p>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    class="redeem-button"
+                    data-name="Premium Mystery Box"
+                    data-points="150">
+
+                    REDEEM
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- ULTIMATE MYSTERY BOX -->
+
+            <div class="reward-card">
+
+
+                <!-- PHOTO -->
+
+                <div class="reward-image">
+
+                    <img
+                        src="ultimate-mystery-box.png"
+                        alt="Ultimate Mystery Box">
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <h3>
+                    Ultimate Mystery Box
+                </h3>
+
+
+                <!-- DESCRIPTION -->
+
+                <p>
+                    Redeem with 300 EcoPoints
+                </p>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    class="redeem-button"
+                    data-name="Ultimate Mystery Box"
+                    data-points="300">
+
+                    REDEEM
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+<script type="module">
+
+
+    import { initializeApp }
+
+    from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+
+
+    import {
+
+        getAuth,
+        onAuthStateChanged
+
+    }
+
+    from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+
+    import {
+
+        getFirestore,
+        collection,
+        query,
+        where,
+        getDocs,
+        updateDoc,
+        doc,
+        addDoc,
+        serverTimestamp
+
+    }
+
+    from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+
+
+    const firebaseConfig = {
+
+        apiKey:
+            "AIzaSyCdGnsmwaEdgQxvffoprJDKYmCyGGHnxBc",
+
+        authDomain:
+            "ecocycle-ecosync.firebaseapp.com",
+
+        projectId:
+            "ecocycle-ecosync",
+
+        storageBucket:
+            "ecocycle-ecosync.firebasestorage.app",
+
+        messagingSenderId:
+            "856057780188",
+
+        appId:
+            "1:856057780188:web:291490054427046ccd6119",
+
+        measurementId:
+            "G-EZSQ599Y0R"
+
+    };
+
+
+    const app =
+        initializeApp(firebaseConfig);
+
+
+    const auth =
+        getAuth(app);
+
+
+    const db =
+        getFirestore(app);
+
+
+    const pointsElement =
+        document.getElementById("points");
+
+
+    const message =
+        document.getElementById("message");
+
+
+    let currentUser = null;
+
+    let studentDocId = null;
+
+    let currentPoints = 0;
+
+
+
+    onAuthStateChanged(
+
+        auth,
+
+        async function(user) {
+
+
+            if (!user) {
+
+                window.location.href =
+                    "login.html";
+
+                return;
+
+            }
+
+
+            currentUser =
+                user;
+
+
+            try {
+
+
+                const studentsRef =
+                    collection(
+                        db,
+                        "students"
+                    );
+
+
+                const q =
+                    query(
+
+                        studentsRef,
+
+                        where(
+                            "email",
+                            "==",
+                            user.email
+                        )
+
+                    );
+
+
+                const result =
+                    await getDocs(q);
+
+
+                if (result.empty) {
+
+                    message.style.color =
+                        "#d32f2f";
+
+                    message.innerText =
+                        "Student information not found.";
+
+                    return;
+
+                }
+
+
+                const studentDoc =
+                    result.docs[0];
+
+
+                studentDocId =
+                    studentDoc.id;
+
+
+                const student =
+                    studentDoc.data();
+
+
+                currentPoints =
+                    Number(
+                        student.points || 0
+                    );
+
+
+                pointsElement.innerText =
+                    currentPoints;
+
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+                message.style.color =
+                    "#d32f2f";
+
+                message.innerText =
+                    "Error loading EcoPoints.";
+
+            }
+
+        }
+
+    );
+
+
+
+    document
+
+        .querySelectorAll(".redeem-button")
+
+        .forEach(
+
+            function(button) {
+
+
+                button.addEventListener(
+
+                    "click",
+
+                    async function() {
+
+
+                        const rewardName =
+                            button.dataset.name;
+
+
+                        const rewardPoints =
+                            Number(
+                                button.dataset.points
+                            );
+
+
+                        if (
+                            !currentUser ||
+                            !studentDocId
+                        ) {
+
+                            message.style.color =
+                                "#d32f2f";
+
+                            message.innerText =
+                                "Please wait for your student information to load.";
+
+                            return;
+
+                        }
+
+
+                        if (
+                            currentPoints <
+                            rewardPoints
+                        ) {
+
+                            message.style.color =
+                                "#d32f2f";
+
+                            message.innerText =
+                                "❌ You don't have enough EcoPoints.";
+
+                            return;
+
+                        }
+
+
+                        try {
+
+
+                            button.disabled =
+                                true;
+
+
+                            button.innerText =
+                                "REDEEMING...";
+
+
+                            const newPoints =
+                                currentPoints -
+                                rewardPoints;
+
+
+                            /* UPDATE POINTS */
+
+                            await updateDoc(
+
+                                doc(
+
+                                    db,
+
+                                    "students",
+
+                                    studentDocId
+
+                                ),
+
+                                {
+
+                                    points:
+                                        newPoints
+
+                                }
+
+                            );
+
+
+                            /* SAVE REDEMPTION */
+
+                            await addDoc(
+
+                                collection(
+
+                                    db,
+
+                                    "rewardRedemptions"
+
+                                ),
+
+                                {
+
+                                    studentId:
+                                        currentUser.uid,
+
+                                    studentEmail:
+                                        currentUser.email,
+
+                                    rewardName:
+                                        rewardName,
+
+                                    pointsUsed:
+                                        rewardPoints,
+
+                                    redeemedAt:
+                                        serverTimestamp()
+
+                                }
+
+                            );
+
+
+                            currentPoints =
+                                newPoints;
+
+
+                            pointsElement.innerText =
+                                currentPoints;
+
+
+                            message.style.color =
+                                "#16803d";
+
+
+                            message.innerText =
+                                "✅ " +
+                                rewardName +
+                                " redeemed successfully!";
+
+
+                            button.innerText =
+                                "REDEEMED ✓";
+
+
+                        }
+
+
+                        catch (error) {
+
+                            console.error(error);
+
+                            message.style.color =
+                                "#d32f2f";
+
+                            message.innerText =
+                                "❌ Redemption failed. Please try again.";
+
+                            button.disabled =
+                                false;
+
+                            button.innerText =
+                                "REDEEM";
+
+                        }
+
+                    }
+
+                );
+
+            }
+
+        );
+
+
+</script>
+
+
+</body>
+
+</html>

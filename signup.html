@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoCycle - Student Sign Up</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background: linear-gradient(
+                135deg,
+                #e8f8ed,
+                #c8f0d2
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+        /* Background circles */
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(45, 155, 75, 0.12);
+        }
+
+        .circle.one {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+        }
+
+        .circle.two {
+            width: 400px;
+            height: 400px;
+            bottom: -180px;
+            right: -120px;
+        }
+
+        /* Main container */
+
+        .container {
+            width: 900px;
+            max-width: 92%;
+            min-height: 570px;
+
+            background: white;
+
+            border-radius: 25px;
+
+            display: flex;
+
+            box-shadow:
+                0 20px 50px
+                rgba(0, 80, 30, 0.18);
+
+            overflow: hidden;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        /* LEFT SIDE */
+
+        .left {
+            width: 50%;
+
+            background: linear-gradient(
+                145deg,
+                #15803d,
+                #22a447
+            );
+
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 40px;
+        }
+
+        /* Logo */
+
+        .logo {
+            width: 140px;
+            height: 140px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            border-radius: 20px;
+        }
+
+        .left h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .left p {
+            font-size: 16px;
+            line-height: 1.6;
+
+            max-width: 330px;
+
+            opacity: 0.95;
+        }
+
+        .eco-text {
+            margin-top: 30px;
+
+            padding: 10px 18px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.5);
+
+            border-radius: 30px;
+
+            font-size: 14px;
+        }
+
+        /* RIGHT SIDE */
+
+        .right {
+            width: 50%;
+
+            padding: 45px 60px;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+        .right h2 {
+            color: #166534;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        /* Input groups */
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+
+            color: #333;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+        .input-group input {
+            width: 100%;
+
+            padding: 13px 15px;
+
+            border:
+                1px solid
+                #d5d5d5;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #22a447;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(34,164,71,0.12);
+        }
+
+        /* Sign up button */
+
+        #signupButton {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #16803d;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            margin-top: 5px;
+        }
+
+        #signupButton:hover {
+            background: #116b32;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(22,128,61,0.25);
+        }
+
+        /* Message */
+
+        #message {
+            text-align: center;
+
+            margin-top: 12px;
+
+            font-size: 14px;
+
+            min-height: 18px;
+        }
+
+        /* Login */
+
+        .login {
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+        .login a {
+            color: #16803d;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .login a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+
+            body {
+                overflow: auto;
+                padding: 25px 0;
+            }
+
+            .container {
+                flex-direction: column;
+
+                min-height: auto;
+
+                width: 92%;
+            }
+
+            .left {
+                width: 100%;
+
+                padding: 35px 20px;
+            }
+
+            .logo {
+                width: 110px;
+                height: 110px;
+            }
+
+            .left h1 {
+                font-size: 30px;
+            }
+
+            .right {
+                width: 100%;
+
+                padding: 40px 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- Background -->
+
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="left">
+
+            <!-- EcoCycle image -->
+
+            <div class="logo">
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/1373/1373091.png"
+                    alt="EcoCycle Recycling Logo">
+
+            </div>
+
+
+            <h1>
+                EcoCycle
+            </h1>
+
+
+            <p>
+
+                Start your journey towards
+                a cleaner and greener campus.
+
+                Join EcoCycle and make
+                every piece of waste count.
+
+            </p>
+
+
+            <div class="eco-text">
+
+                🌱 Small Actions • Big Impact
+
+            </div>
+
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right">
+
+
+            <h2>
+                Create Account
+            </h2>
+
+
+            <p class="subtitle">
+
+                Join the EcoCycle student community
+
+            </p>
+
+
+            <!-- NAME -->
+
+            <div class="input-group">
+
+                <label for="name">
+                    Student Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name">
+
+            </div>
+
+
+            <!-- STUDENT ID -->
+
+            <div class="input-group">
+
+                <label for="studentId">
+                    Student ID
+                </label>
+
+                <input
+                    type="text"
+                    id="studentId"
+                    placeholder="Enter your student ID">
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="input-group">
+
+                <label for="email">
+                    College Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your college email">
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="input-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password">
+
+            </div>
+
+
+            <!-- SIGN UP -->
+
+            <button id="signupButton" type="button">
+
+                CREATE ACCOUNT
+
+            </button>
+
+
+            <!-- MESSAGE -->
+
+            <p id="message"></p>
+
+
+            <!-- LOGIN -->
+
+            <div class="login">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FIREBASE -->
+
+    <script type="module">
+
+        /* ==============================
+           FIREBASE IMPORTS
+        ============================== */
+
+        import { initializeApp }
+
+        from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+
+
+        import {
+            getAuth,
+            createUserWithEmailAndPassword
+        }
+
+        from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+
+        import {
+            getFirestore,
+            doc,
+            setDoc
+        }
+
+        from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+
+        /* ==============================
+           FIREBASE CONFIGURATION
+        ============================== */
+
+        const firebaseConfig = {
+
+            apiKey:
+                "AIzaSyCdGnsmwaEdgQxvffoprJDKYmCyGGHnxBc",
+
+            authDomain:
+                "ecocycle-ecosync.firebaseapp.com",
+
+            projectId:
+                "ecocycle-ecosync",
+
+            storageBucket:
+                "ecocycle-ecosync.firebasestorage.app",
+
+            messagingSenderId:
+                "856057780188",
+
+            appId:
+                "1:856057780188:web:291490054427046ccd6119",
+
+            measurementId:
+                "G-EZSQ599Y0R"
+
+        };
+
+
+        /* ==============================
+           START FIREBASE
+        ============================== */
+
+        const app =
+            initializeApp(firebaseConfig);
+
+
+        const auth =
+            getAuth(app);
+
+
+        const db =
+            getFirestore(app);
+
+
+
+        /* ==============================
+           SIGN UP FUNCTION
+        ============================== */
+
+        document
+            .getElementById("signupButton")
+            .addEventListener(
+                "click",
+                async function()
+            {
+
+
+                /* Get input values */
+
+                const name =
+                    document
+                    .getElementById("name")
+                    .value
+                    .trim();
+
+
+                const studentId =
+                    document
+                    .getElementById("studentId")
+                    .value
+                    .trim();
+
+
+                const email =
+                    document
+                    .getElementById("email")
+                    .value
+                    .trim();
+
+
+                const password =
+                    document
+                    .getElementById("password")
+                    .value;
+
+
+                const message =
+                    document
+                    .getElementById("message");
+
+
+
+                /* ==============================
+                   CHECK EMPTY FIELDS
+                ============================== */
+
+                if (
+                    name === "" ||
+                    studentId === "" ||
+                    email === "" ||
+                    password === ""
+                ) {
+
+                    message.style.color =
+                        "#d32f2f";
+
+                    message.innerText =
+                        "Please fill all the fields.";
+
+                    return;
+
+                }
+
+
+
+                /* ==============================
+                   CHECK PASSWORD
+                ============================== */
+
+                if (password.length < 6) {
+
+                    message.style.color =
+                        "#d32f2f";
+
+                    message.innerText =
+                        "Password must be at least 6 characters.";
+
+                    return;
+
+                }
+
+
+
+                try {
+
+
+                    /* ==============================
+                       CREATE FIREBASE ACCOUNT
+                    ============================== */
+
+                    const userCredential =
+                        await createUserWithEmailAndPassword(
+                            auth,
+                            email,
+                            password
+                        );
+
+
+                    const user =
+                        userCredential.user;
+
+
+
+                    /* ==============================
+                       SAVE STUDENT TO FIRESTORE
+                    ============================== */
+
+                    await setDoc(
+                        doc(
+                            db,
+                            "students",
+                            user.uid
+                        ),
+                        {
+
+                            name: name,
+
+                            studentId: studentId,
+
+                            email: email,
+
+                            points: 0
+
+                        }
+                    );
+
+
+
+                    /* ==============================
+                       SAVE LOCALLY
+                    ============================== */
+
+                    localStorage.setItem(
+                        "studentName",
+                        name
+                    );
+
+
+                    localStorage.setItem(
+                        "studentId",
+                        studentId
+                    );
+
+
+                    localStorage.setItem(
+                        "studentEmail",
+                        email
+                    );
+
+
+
+                    /* ==============================
+                       SUCCESS MESSAGE
+                    ============================== */
+
+                    message.style.color =
+                        "#16803d";
+
+                    message.innerText =
+                        "Account created successfully!";
+
+
+
+                    /* ==============================
+                       GO TO LOGIN
+                    ============================== */
+
+                    setTimeout(
+                        function() {
+
+                            window.location.href =
+                                "login.html";
+
+                        },
+                        1200
+                    );
+
+
+                }
+
+
+                catch (error) {
+
+
+                    console.log(
+                        "Signup error:",
+                        error
+                    );
+
+
+                    message.style.color =
+                        "#d32f2f";
+
+
+                    /* Email already exists */
+
+                    if (
+                        error.code ===
+                        "auth/email-already-in-use"
+                    ) {
+
+                        message.innerText =
+                            "This email is already registered.";
+
+                    }
+
+
+                    /* Invalid email */
+
+                    else if (
+                        error.code ===
+                        "auth/invalid-email"
+                    ) {
+
+                        message.innerText =
+                            "Please enter a valid college email.";
+
+                    }
+
+
+                    /* Weak password */
+
+                    else if (
+                        error.code ===
+                        "auth/weak-password"
+                    ) {
+
+                        message.innerText =
+                            "Password must be at least 6 characters.";
+
+                    }
+
+
+                    /* Firestore permission error */
+
+                    else if (
+                        error.code ===
+                        "permission-denied"
+                    ) {
+
+                        message.innerText =
+                            "Account created, but student data could not be saved. Check Firestore rules.";
+
+                    }
+
+
+                    /* Other errors */
+
+                    else {
+
+                        message.innerText =
+                            "Sign up failed. Please try again.";
+
+                    }
+
+                }
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>
